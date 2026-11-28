@@ -241,7 +241,7 @@ class Tokenizer:
                     if punct != '_' and punct in word_str:
                         raise Exception(f"Invalid string on line {self.curr_line}: '{word_str}'")
 
-                word_str = word_str.strip()
+                word_str = word_str.strip().upper()
 
                 token_type, scr_id = get_token_type_from_string(word_str)
                 return Token(token_type, self.curr_line, word_str, scr_id)
