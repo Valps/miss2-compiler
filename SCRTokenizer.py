@@ -201,6 +201,12 @@ class Tokenizer:
             if char == ":":
                 return Token(TokenType.COLON, self.curr_line)
             
+            if char == "<":
+                return Token(TokenType.LESS_THAN, self.curr_line)
+
+            if char == ">":
+                return Token(TokenType.GREATER_THAN, self.curr_line)
+            
             # digits and letters (numbers and strings)
             
             if char in digits:      # can be both integer or float

@@ -348,6 +348,8 @@ class TokenType(StrEnum):
     COMMA = ','
     DOT = '.'
     COLON = ':'
+    LESS_THAN = '<'
+    GREATER_THAN = '>'
     INCREMENT = "++"
     DECREMENT = "--"
     
