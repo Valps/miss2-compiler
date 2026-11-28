@@ -352,6 +352,9 @@ class TokenType(StrEnum):
     GREATER_THAN = '>'
     INCREMENT = "++"
     DECREMENT = "--"
+
+    ENDWHILE = auto()
+    ENDIF = auto()
     
 
 

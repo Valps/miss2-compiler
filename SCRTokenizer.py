@@ -102,8 +102,10 @@ def get_token_type_from_string(word : str) -> TokenType:
         return (TokenType.BLOCK_FACE, id)
     
 
-    #elif word_upper == "NO_HOMECRANE":
-    #    return (TokenType.CRANE_NO_HOME, None)
+    elif word_upper == "ENDWHILE":
+        return (TokenType.ENDWHILE, None)
+    elif word_upper == "ENDIF":
+        return (TokenType.ENDIF, None)
     
     elif word_upper == "END":
         return(TokenType.DATA_CREATE_END, None)
