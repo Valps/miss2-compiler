@@ -10,7 +10,17 @@ class TreeNode:
 
 @dataclass
 class StatementSequence(TreeNode):
-    sequence : list[TreeNode]
+    sequence : list[TreeNode] = []
+
+    def add(self, treenode : TreeNode):
+        self.sequence.append(treenode)
+
+    def __iter__(self):
+        for treenode in self.sequence:
+            yield treenode
+
+    def __getitem__(self, i: int | slice):
+        return self.sequence[i]
 
 @dataclass
 class Int(TreeNode):
@@ -23,14 +33,17 @@ class Float(TreeNode):
     def ToFix16(self) -> int:
         return round(self.value * 16384)
 
+@dataclass
+class SCRCommandData():
+    pass
 
 @dataclass
-class SCRVec2D_F(TreeNode):
+class SCRVec2D_F(SCRCommandData):
     x : Float
     y : Float
 
 @dataclass
-class SCRVec3D_F(TreeNode):
+class SCRVec3D_F(SCRCommandData):
     x : Float
     y : Float
     z : Float
@@ -41,33 +54,33 @@ class SCRRect(SCRVec3D_F):
     height : Float
 
 @dataclass
-class SCRVec2D_U(TreeNode):
+class SCRVec2D_U(SCRCommandData):
     x : int
     y : int
 
 @dataclass
-class SCRVec3D_U(TreeNode):
+class SCRVec3D_U(SCRCommandData):
     x : int
     y : int
     z : int
 
 @dataclass
-class SCRColor(TreeNode):
+class SCRColor(SCRCommandData):
     r : int
     g : int
     b : int
 
 @dataclass
-class SCROneParam(TreeNode):
+class SCROneParam(SCRCommandData):
     param1 : Any
 
 @dataclass
-class SCRTwoParams(TreeNode):
+class SCRTwoParams(SCRCommandData):
     param1 : Any
     param2 : Any
 
 @dataclass
-class SCRFourParams(TreeNode):
+class SCRFourParams(SCRCommandData):
     param1 : Any
     param2 : Any
     param3 : Any
@@ -90,27 +103,25 @@ class SCRCommand(TreeNode):
 
 
 
+
+
 # Specific commands
 
 @dataclass
-class PlayerPed(TreeNode):
+class PlayerPed(SCRCommandData):
     name : str
-    x : Float
-    y : Float
-    z : Float
-    remap : int
-    rotation : int
+    coords : SCRVec3D_F
+    remap : Int
+    rotation : Int
 
 
 @dataclass
-class CreateChar(TreeNode):
+class CreateChar(SCRCommandData):
     name : str
-    x : Float
-    y : Float
-    z : Float
-    remap : int
-    rotation : int
-    occupation : int
+    coords : SCRVec3D_F
+    remap : Int
+    rotation : Int
+    occupation : Int
 
 
 # Subroutine and GoSub
@@ -198,3 +209,22 @@ class If(TreeNode):
 class DoWhileTrue(TreeNode):
     body : StatementSequence
     condition : UnaryLogicalFunction | BinaryLogicalFunction | ComparisonOperator | SCRCommand
+
+
+
+
+
+def Build_IF_IFJUMPs(if_struct : If):
+    
+    if type(if_struct.condition) == UnaryLogicalFunction:
+        if if_struct.condition.type == LogicalFunctionType.NOT:
+
+            if type(if_struct.condition.expr_1) == SCRCommand:
+                pass
+            elif type(if_struct.condition.expr_1) == ComparisonOperator:
+                pass
+            else:
+                raise
+            
+        else:
+            raise
