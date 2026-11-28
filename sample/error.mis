@@ -2,7 +2,7 @@ PLAYER_PED player1 = (25.5, 25.5, 2.0) 0 0
 
 CHAR_DATA c
 
-COUNTER flag = 0
+COUNTER flag = 37
 
 
 
@@ -13,10 +13,12 @@ c	 = CREATE_CHAR (47.50, 178.50, 2.00) 13 90 CRIMINAL END
 
 CLEAR_WANTED_LEVEL (c)
 
-WHILE (flag = 0)
-   IF ( HAS_CHARACTER_DIED (c) )
+WHILE (flag = 37)
+   IF ( ( HAS_CHARACTER_DIED (c) ) OR ( IS_CHARACTER_IN_MODEL (player1, TANK) ) )
       SET flag = 1
    ENDIF
 ENDWHILE
+
+EXPLODE_LARGE (player1)
 
 LEVELEND
