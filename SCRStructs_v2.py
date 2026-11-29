@@ -39,7 +39,7 @@ class TreeNode:
 
 @dataclass
 class StatementSequence(TreeNode):
-    sequence : list[TreeNode] = []
+    sequence : list[TreeNode]
 
     def add(self, treenode : TreeNode):
         self.sequence.append(treenode)

@@ -10,7 +10,7 @@ class TreeNode:
 
 @dataclass
 class StatementSequence(TreeNode):
-    sequence : list[TreeNode] = []
+    sequence : list[TreeNode]
 
     def add(self, treenode : TreeNode):
         self.sequence.append(treenode)
@@ -175,40 +175,44 @@ class ComparisonOperatorType(Enum):
     S_IS_S_MOD_S = SCRMiss2_CMD.SCRCMD_S_IS_S_MOD_S,
 
 @dataclass
-class ComparisonOperator(TreeNode):
+class BooleanFunction(TreeNode):
+    pass
+
+@dataclass
+class ComparisonOperator(BooleanFunction):
     type : ComparisonOperatorType
     operand_1 : Int | SCRCounter
     operand_2 : Int | SCRCounter
     operand_3 : Int | SCRCounter = None     # for "S_IS_S_PLUS_S" etc
 
 @dataclass
-class UnaryLogicalFunction(TreeNode):
+class UnaryLogicalFunction(BooleanFunction):
     type : LogicalFunctionType
-    expr_1 : "UnaryLogicalFunction" | "BinaryLogicalFunction" | ComparisonOperator | SCRCommand
+    expr_1 : BooleanFunction | SCRCommand = None
 
 @dataclass
-class BinaryLogicalFunction(TreeNode):
+class BinaryLogicalFunction(BooleanFunction):
     type : LogicalFunctionType
-    expr_1 : UnaryLogicalFunction | "BinaryLogicalFunction" | ComparisonOperator | SCRCommand
-    expr_2 : UnaryLogicalFunction | "BinaryLogicalFunction" | ComparisonOperator | SCRCommand
+    expr_1 : BooleanFunction | SCRCommand = None
+    expr_2 : BooleanFunction | SCRCommand = None
 
 
 
 @dataclass
 class While(TreeNode):
-    condition : UnaryLogicalFunction | BinaryLogicalFunction | ComparisonOperator | SCRCommand
+    condition : BooleanFunction | SCRCommand
     body : StatementSequence
 
 @dataclass
 class If(TreeNode):
-    condition : UnaryLogicalFunction | BinaryLogicalFunction | ComparisonOperator | SCRCommand
-    body_true : StatementSequence
+    condition : BooleanFunction | SCRCommand = None
+    body_true : StatementSequence = None
     body_else : StatementSequence = None
 
 @dataclass
 class DoWhileTrue(TreeNode):
     body : StatementSequence
-    condition : UnaryLogicalFunction | BinaryLogicalFunction | ComparisonOperator | SCRCommand
+    condition : BooleanFunction | SCRCommand
 
 
 
