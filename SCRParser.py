@@ -31,7 +31,34 @@ def compare_patterns(self, pattern_1 : list[Token], pattern_2 : list[Token]):
         return True
     return False
 
+class LogicalType(Enum):
+    IF = 0,
+    WHILE = 1,
+    WHILE_EXEC = 2,
+    WHILE_TRUE = 3,
 
+@dataclass
+class LogicalIndex():
+    type : LogicalType
+    start_idx : int
+
+@dataclass
+class LogicalStack():
+
+    def __init__(self):
+        self.stack = []
+
+    def push(self, item : LogicalIndex):
+        self.stack.append(item)
+
+    def pop(self, expected_types : list[int]):
+        if self.stack[-1].type in expected_types:
+            return self.stack.pop()
+        else:
+            raise RuntimeError
+
+
+@dataclass
 class Parser:
 
     def __init__(self, tokens : list[Token]):
@@ -52,7 +79,7 @@ class Parser:
         self.next_token_idx += 1       # do this later depending on the pattern found
         if next_token.type not in expected_token_types:
             types_expected = [ str(token_type) for token_type in expected_token_types ]
-            raise RuntimeError(f"Expected {", ".join(types_expected)} types, but ate {next_token!r}.")
+            raise RuntimeError(f"Expected {', '.join(types_expected)} types, but ate {next_token!r}.")
         return next_token
     
     def safe_eat(self) -> Token:
@@ -116,6 +143,8 @@ class Parser:
         
 
     def parse(self):
+
+        logical_stack = LogicalStack([])
         
         exec_mode = False
         base_pointer = 1
@@ -200,6 +229,8 @@ class Parser:
                                     RuntimeError(f"Unrecognized token '{logical_op_token.value}' at line {curr_token.line}.")
                             else:
                                 # TODO: handle cmd_next for IF_JUMP
+
+                                logical_stack.push(LogicalIndex(LogicalType.IF, base_pointer))
                                 pass
 
 
